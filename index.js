@@ -125,7 +125,10 @@ app.post('/api/redact', upload.single('document'), async (req, res) => {
     }
 });
 
-// 4. Start Server
+// A simple GET route for the home page
+app.get('/', (req, res) => {
+    res.send("Welcome to the PII Redaction API! Send a POST request with a .docx file to /api/redact to use the engine.");
+});
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
